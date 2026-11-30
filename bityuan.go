@@ -369,6 +369,8 @@ ForkParaFee=-1
 ForkGenesisOnlyAtHeightZero=48050000
 #eth-signed txs must carry a chain33 envelope that matches the signed payload
 ForkEthSignEnvelope=48206000
+#chain33 v1.75.5: eth nonce checked before the fee, expire window bound to block time
+ForkEthSignEnvelopeV2=48698000
 
 [fork.sub.evm]
 Enable=19900000
@@ -386,6 +388,8 @@ ForkEvmExecNonceV2=29528000
 ForkEVMFixOverflow=46561600
 ForkEVMSuicidePayer=48050000
 ForkEVMTransferRevert=48206000
+#plugin v1.77.2: internal CREATE address derivation and PUSH0
+ForkEVMCompat=48698000
 
 [fork.sub.rollup]
 Enable=25770000
@@ -411,6 +415,8 @@ ForkTicketCloseDup=48050000
 Enable=0
 ForkRetrive=0
 ForkRetriveAsset=4320000
+#plugin v1.77.2: clear the retrieve relation after perform
+ForkRetrivePerformRelay=48698000
 
 [fork.sub.hashlock]
 Enable=0
@@ -429,6 +435,8 @@ ForkTokenPrice= 300000
 ForkTokenSymbolWithNumber=1600000
 ForkTokenCheck= 2270000
 ForkTokenEvm=-1
+#plugin v1.77.2: global symbol uniqueness in finishCreate
+ForkTokenFinishCheck=48698000
 [fork.sub.trade]
 Enable=0
 ForkTradeBuyLimit= 0
@@ -436,6 +444,8 @@ ForkTradeAsset= 2270000
 ForkTradeID = 2270000
 ForkTradeFixAssetDB=4320000
 ForkTradePrice=4320000
+#plugin v1.77.2: only a live order can be filled, keep the real scheduled order status
+ForkTradeStatusGate=48698000
 
 [fork.sub.paracross]
 Enable=1600000
@@ -466,6 +476,8 @@ ForkAutonomyEnableItem=19030000
 Enable=1600000
 ForkTerminatePart=1600000
 ForkUnfreezeIDX= 2270000
+#plugin v1.77.2: bound the decay loop so a crafted StartTime cannot halt the chain
+ForkUnfreezeDecayBound=48698000
 
 [fork.sub.store-kvmvccmavl]
 ForkKvmvccmavl=2270000

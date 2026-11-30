@@ -1,0 +1,4 @@
+# Every pull request needs an approval from a code owner before it can merge.
+# The release bot merges through the branch protection bypass list and does not
+# need a review.
+* @chainseed
