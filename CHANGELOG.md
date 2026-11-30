@@ -1,5 +1,12 @@
 changelog
 
+## [6.9.6](https://github.com/bityuan/bityuan/compare/v6.9.5...v6.9.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* bump chain33 to v1.75.5 and plugin to v1.77.2 ([c6fd098](https://github.com/bityuan/bityuan/commit/c6fd0987234b90d5c366d44afd9bcdb76d6ade72))
+
 ## [6.9.5](https://github.com/bityuan/bityuan/compare/v6.9.4...v6.9.5) (2026-11-04)
 
 
