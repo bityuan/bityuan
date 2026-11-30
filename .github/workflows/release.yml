@@ -424,7 +424,7 @@ jobs:
       matrix:
         arch: [arm64, amd64]
     needs: check
-    runs-on: macos-14
+    runs-on: macos-15
     env:
       PKG_VERSION: ${{ needs.check.outputs.version }}
     steps:
