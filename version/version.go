@@ -6,7 +6,7 @@ import (
 )
 
 var (
-	Version   = "6.9.5"
+	Version   = "6.9.6"
 	GitCommit string
 	BuildTime string
 	// GoVersion system go version
