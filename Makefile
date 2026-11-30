@@ -128,7 +128,7 @@ vet:
 	@go vet ${PKG_LIST_VET}
 
 ineffassign:
-	@golangci-lint  run --no-config --issues-exit-code=1  --deadline=2m --disable-all   --enable=ineffassign -n ${PKG_LIST_INEFFASSIGN}
+	@golangci-lint  run --no-config --issues-exit-code=1  --timeout=2m --disable-all   --enable=ineffassign -n ${PKG_LIST_INEFFASSIGN}
 
 linter: vet ineffassign ## Use gometalinter check code, ignore some unserious warning
 	@./golinter.sh "filter"
