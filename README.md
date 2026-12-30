@@ -37,7 +37,7 @@ before v6.9.1 they shipped no checksum file -- read the release page for those.
 
 ## Build from source
 
-Go 1.22 or newer, and a C compiler: the build sets `CGO_ENABLED=1`, so on Windows
+Go 1.27 or newer, and a C compiler: the build sets `CGO_ENABLED=1`, so on Windows
 you need MinGW and elsewhere `gcc` or `clang`.
 
 ```sh

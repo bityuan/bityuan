@@ -43,3 +43,9 @@ gitrepo = "github.com/33cn/plugin/plugin/store/kvmvccmavl"
 
 [dapp-evm]
 gitrepo = "github.com/33cn/plugin/plugin/dapp/evm"
+
+[dapp-lightclient]
+gitrepo = "github.com/33cn/plugin/plugin/dapp/lightclient"
+
+[dapp-rgbx]
+gitrepo = "github.com/33cn/plugin/plugin/dapp/rgbx"
