@@ -326,6 +326,17 @@ ethMapFromSymbol="bty"
 #当前最大为200万
 evmGasLimit=2000000
 
+[exec.sub.rgbx]
+guardianParachainTitle="user.p.rgbx."
+crossChainAssetPrefix="X"
+minBtcConfirmations=6
+
+[exec.sub.lightclient]
+btcNetName="mainnet"
+btcCheckpointHeight=981792
+btcCheckpointHash="00000000000000000001ccca3c473aaeff098227ccc95e14941237cd37284894"
+btcCheckpointHeader="008046264a2fc969abd99050f95cf0b59bafb4d4f786388e874b000000000000000000004857199beb8cb581f855a124dd7ddc362e7adb8fdc7603b820b7c43774dd781a5f9d306bda38021748456c16"
+
 
 #系统中所有的fork,默认用chain33的测试网络的
 #但是我们可以替换
@@ -371,6 +382,12 @@ ForkGenesisOnlyAtHeightZero=48050000
 ForkEthSignEnvelope=48206000
 #chain33 v1.75.5: eth nonce checked before the fee, expire window bound to block time
 ForkEthSignEnvelopeV2=48698000
+#chain33 v1.80.0: failed eth-envelope txs also advance the stored nonce; requires ForkEthSignEnvelope and V2
+ForkEthSignEnvelopeV3=49243000
+#CIP-002 post-quantum migration stays disabled in this release
+ForkQuantumV1=-1
+ForkQuantumEnrollClose=-1
+ForkQuantumSunset=-1
 
 [fork.sub.evm]
 Enable=19900000
@@ -390,6 +407,8 @@ ForkEVMSuicidePayer=48050000
 ForkEVMTransferRevert=48206000
 #plugin v1.77.2: internal CREATE address derivation and PUSH0
 ForkEVMCompat=48698000
+#plugin v1.78.0: rgbx cross-chain asset EVM mapping precompile
+ForkEVMRgbxMapping=49243000
 
 [fork.sub.rollup]
 Enable=25770000
@@ -446,6 +465,7 @@ ForkTradeFixAssetDB=4320000
 ForkTradePrice=4320000
 #plugin v1.77.2: only a live order can be filled, keep the real scheduled order status
 ForkTradeStatusGate=48698000
+ForkTradeFixOverflow=49243000
 
 [fork.sub.paracross]
 Enable=1600000
@@ -466,6 +486,7 @@ ForkParaTitleExecMatch=48050000
 
 [fork.sub.multisig]
 Enable=1600000
+ForkMultiSigFixStaleWeight=49243000
 
 [fork.sub.autonomy]
 Enable=7200000
@@ -481,4 +502,13 @@ ForkUnfreezeDecayBound=48698000
 
 [fork.sub.store-kvmvccmavl]
 ForkKvmvccmavl=2270000
+
+[fork.sub.rgbx]
+Enable=49243000
+
+[fork.sub.lightclient]
+Enable=49243000
+
+[fork.sub.pq]
+Enable=-1
 `, version.Version)
