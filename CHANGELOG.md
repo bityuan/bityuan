@@ -1,5 +1,12 @@
 changelog
 
+# [6.10.0](https://github.com/bityuan/bityuan/compare/v6.9.6...v6.10.0) (2026-12-30)
+
+
+### Features
+
+* bump chain33 to v1.80.0 and plugin to v1.78.0 ([2cefc7b](https://github.com/bityuan/bityuan/commit/2cefc7b02a097b94faf060d87101ded1e12d1165))
+
 ## [6.9.6](https://github.com/bityuan/bityuan/compare/v6.9.5...v6.9.6) (2026-11-30)
 
 
