@@ -26,13 +26,11 @@ jobs:
           export PATH=${PATH}:`go env GOPATH`/bin
           echo $GOPATH
           echo $PATH
-          go install golang.org/x/tools/cmd/goimports@v0.13.0
-          # install binary tools directly to avoid Go version compatibility issues
-          # v1.55.2 predates Go 1.23 and type-checks the standard library with an
-          # older go/types, which fails on range-over-int in runtime/time.go.
-          curl -sSfL https://github.com/golangci/golangci-lint/releases/download/v1.62.2/golangci-lint-1.62.2-linux-amd64.tar.gz | tar -xz --strip-components=1 -C /usr/local/bin
+          go install golang.org/x/tools/cmd/goimports@v0.24.0
+          # install golangci-lint from source so it is built with the module's Go version
+          go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
           curl -sSfL https://github.com/mvdan/sh/releases/download/v2.6.3/shfmt_v2.6.3_linux_amd64 -o /usr/local/bin/shfmt
-          chmod +x /usr/local/bin/shfmt /usr/local/bin/golangci-lint
+          chmod +x /usr/local/bin/shfmt
 
       - name: Lint
         run: |

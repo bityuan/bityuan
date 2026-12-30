@@ -4,36 +4,24 @@ set +e
 
 OP="${1}"
 path="${2}"
+CONFIG_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.golangci.yml"
 
 function filterLinter() {
-    res=$(
-        golangci-lint run --no-config --issues-exit-code=1 --timeout=5m -j 1 --disable-all \
-            --enable=gofmt \
-            --enable=gosimple \
-            --enable=unused \
-            --enable=unconvert \
-            --enable=goimports \
-            --enable=misspell \
-            --exclude=underscores
-    )
-    if [[ ${#res} -gt "0" ]]; then
-        echo -e "${res}"
+    golangci-lint run --config "${CONFIG_FILE}" --issues-exit-code=1 --timeout=10m --show-stats=false ./...
+    status=$?
+    if [[ ${status} -ne 0 ]]; then
         exit 1
     fi
 }
 
 function testLinter() {
     cd "${path}" >/dev/null || exit
-    golangci-lint run --no-config --issues-exit-code=1 --timeout=5m -j 1 --disable-all \
-        --enable=gofmt \
-        --enable=gosimple \
-        --enable=unused \
-        --enable=unconvert \
-        --enable=goimports \
-        --enable=misspell \
-        --exclude=underscores
-
+    golangci-lint run --config "${CONFIG_FILE}" --issues-exit-code=1 --timeout=10m --show-stats=false ./...
+    status=$?
     cd - >/dev/null || exit
+    if [[ ${status} -ne 0 ]]; then
+        exit 1
+    fi
 }
 
 function main() {
